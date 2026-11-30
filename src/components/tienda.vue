@@ -76,7 +76,7 @@ const productoAgregado = ref("");
 const canvasRef = ref(null);
 
 // Coloca aquí la ruta de tu imagen cuando la agregues (ej. '/productos/banner.webp')
-const heroImagen = "/productos/logo.png";
+const heroImagen = "/productos/logo.gif";
 
 const categorias = [
   "Todos",
@@ -740,11 +740,7 @@ const productos = [
     calificacion: 5.0,
     distintivo: "Gaming",
     imagen: "/productos/ram.avif",
-    especificaciones: [
-      "32 GB de RAM",
-      "6000MHz",
-      "CL38",
-    ],
+    especificaciones: ["32 GB de RAM", "6000MHz", "CL38"],
   },
   {
     id: 45,
@@ -772,13 +768,36 @@ const productos = [
     calificacion: 5.0,
     distintivo: "Tsundere",
     imagen: "/productos/natsuki.webp",
+    especificaciones: ["hmmph", "Anime", "Cupcakes", "Gato"],
+  },
+  {
+    id: 47,
+    nombre: "MSI MAG A850GN ",
+    categoria: "Componentes",
+    marca: "MSI",
+    precioRegular: 1599,
+    precioDescuento: 1399,
+    calificacion: 5.0,
+    distintivo: "Fuente de Poder",
+    imagen: "/productos/fuente.webp",
     especificaciones: [
-      "hmmph",
-      "Anime",
-      "Cupcakes",
-      "Gato"
+      "PCIE5 850W",
+      " 3.1 PCIe 5.1",
+      "condensador principal de 105 °C",
     ],
-  }
+  },
+  {
+    id: 48,
+    nombre: "ASUS ROG Strix Helios II GX601S Gabinete Miku",
+    categoria: "Componentes",
+    marca: "ASUS",
+    precioRegular: 15679,
+    precioDescuento: 14369,
+    calificacion: 5.0,
+    distintivo: "Miku",
+    imagen: "/productos/miku.png",
+    especificaciones: ["Gabinete de Miku"],
+  },
 ];
 
 // Normaliza tildes y mayúsculas para evitar fallos al filtrar
@@ -985,157 +1004,227 @@ onUnmounted(() => {
 
       <!-- VISTA TIENDA -->
       <template v-else>
-        <!-- HERO EDITORIAL -->
-        <section class="hero-card glass-panel" @mousemove="onCardMove">
-          <div class="hero-copy">
-            <div class="hero-kicker">
+        <!-- HERO EDITORIAL MONOLITH -->
+        <section class="hero-monolith">
+          <!-- BARRA SUPERIOR DE TELEMETRÍA -->
+          <div class="hero-telemetry">
+            <div class="telemetry-left">
               <span class="pulse-dot"></span>
-              GAMECORE EDITION — 2026
+              <span class="telemetry-code">
+                {{
+                  modoOverclock
+                    ? "KERNEL OVERCLOCK // ACCESO CONCEDIDO"
+                    : "APHINE.OS // GAMECORE EDITION 26"
+                }}
+              </span>
             </div>
 
-            <h1>
-              Más allá de la<br />
-              <span>tecnología.</span>
-            </h1>
+            <div class="telemetry-line" aria-hidden="true"></div>
 
-            <p>
-              Hardware, consolas, periféricos y coleccionables seleccionados
-              para un setup limpio y sin distracciones.
-            </p>
-
-            <div class="hero-actions">
-              <v-btn
-                href="#catalogo"
-                class="primary-pill"
-                rounded="pill"
-                size="large"
-                elevation="0"
-                append-icon="mdi-arrow-down"
-                @mouseenter="playHover"
-                @click="playClick"
-              >
-                Ver catálogo
-              </v-btn>
-
-              <button
-                v-if="modoOverclock"
-                type="button"
-                class="blackjack-pill"
-                @mouseenter="playHover"
-                @click="
-                  playClick();
-                  verBlackjack = true;
-                "
-              >
-                <v-icon icon="mdi-cards-playing-outline" size="16" />
-                <span>Jugar Blackjack</span>
-              </button>
-
-              <span class="hero-note">
-                <v-icon icon="mdi-check-decagram-outline" size="16" />
-                {{ productos.length }} artículos disponibles
-              </span>
+            <div class="telemetry-right">
+              <span>{{ productos.length }} PIEZAS</span>
+              <span class="sep">/</span>
+              <span>{{ categorias.length - 1 }} SECTORES</span>
             </div>
           </div>
 
-          <div class="hero-specs">
-            <!-- ZONA VACÍA PARA CARGAR IMAGEN -->
-            <div class="hero-image-slot">
-              <img
-                v-if="heroImagen"
-                :src="heroImagen"
-                alt="APHINE"
-                class="hero-custom-img"
-              />
-              <div
-                v-else
-                class="hero-slot-empty"
-                aria-label="Zona disponible para imagen"
-              ></div>
-            </div>
-
-            <div class="stat-tile">
-              <span class="stat-label">CATEGORÍAS</span>
-              <strong>{{ categorias.length - 1 }}</strong>
-            </div>
-
-            <div class="stat-tile">
-              <span class="stat-label">CURADURÍA</span>
-              <strong>Tech &amp; Gaming</strong>
-            </div>
-
-            <!-- BOTÓN OCULTO 8-BIT (5 clics rápidos para desbloquear) -->
-            <button
-              type="button"
-              class="stat-tile pixel-tile secret-trigger"
-              :title="modoOverclock ? 'Desactivar Overclock' : ''"
-              @click="activarBotonOculto($event)"
-            >
-              <div class="pixel-stars">
-                <span class="px-star s1"></span>
-                <span class="px-star s2"></span>
-                <span class="px-star s3"></span>
-                <span class="px-star s4"></span>
+          <!-- ESCENARIO PRINCIPAL ASIMÉTRICO -->
+          <div class="hero-stage">
+            <!-- COLUMNA IZQUIERDA: TIPOGRAFÍA MONUMENTAL -->
+            <div class="hero-editorial">
+              <div class="editorial-index">
+                <span class="index-num">01</span>
+                <span class="index-label">ARQUITECTURA DE SETUP</span>
               </div>
 
-              <div class="pixel-runner">
-                <!-- Frame 1 -->
-                <svg
-                  class="pixel-sprite sprite-a"
-                  viewBox="0 0 11 8"
-                  shape-rendering="crispEdges"
-                >
-                  <rect x="2" y="0" width="1" height="1" />
-                  <rect x="8" y="0" width="1" height="1" />
-                  <rect x="3" y="1" width="1" height="1" />
-                  <rect x="7" y="1" width="1" height="1" />
-                  <rect x="2" y="2" width="7" height="1" />
-                  <rect x="1" y="3" width="2" height="1" />
-                  <rect x="4" y="3" width="3" height="1" />
-                  <rect x="8" y="3" width="2" height="1" />
-                  <rect x="0" y="4" width="11" height="1" />
-                  <rect x="0" y="5" width="1" height="1" />
-                  <rect x="2" y="5" width="7" height="1" />
-                  <rect x="10" y="5" width="1" height="1" />
-                  <rect x="0" y="6" width="1" height="1" />
-                  <rect x="2" y="6" width="1" height="1" />
-                  <rect x="8" y="6" width="1" height="1" />
-                  <rect x="10" y="6" width="1" height="1" />
-                  <rect x="3" y="7" width="2" height="1" />
-                  <rect x="6" y="7" width="2" height="1" />
-                </svg>
+              <h1 class="hero-display">
+                <span class="display-row">Más allá</span>
+                <span class="display-row display-split">
+                  <span class="display-ghost">de la</span>
+                  <span class="display-accent">tecnología.</span>
+                </span>
+              </h1>
 
-                <!-- Frame 2 -->
-                <svg
-                  class="pixel-sprite sprite-b"
-                  viewBox="0 0 11 8"
-                  shape-rendering="crispEdges"
+              <p class="hero-lead">
+                Hardware de culto, consolas de colección y periféricos de
+                precisión curados para un escritorio limpio y fuera de serie.
+              </p>
+
+              <!-- DOCK DE ACCIONES -->
+              <div class="hero-dock">
+                <v-btn
+                  href="#catalogo"
+                  class="primary-pill"
+                  rounded="pill"
+                  size="large"
+                  elevation="0"
+                  append-icon="mdi-arrow-down-right"
+                  @mouseenter="playHover"
+                  @click="playClick"
                 >
-                  <rect x="2" y="0" width="1" height="1" />
-                  <rect x="8" y="0" width="1" height="1" />
-                  <rect x="0" y="1" width="1" height="1" />
-                  <rect x="3" y="1" width="1" height="1" />
-                  <rect x="7" y="1" width="1" height="1" />
-                  <rect x="10" y="1" width="1" height="1" />
-                  <rect x="0" y="2" width="1" height="1" />
-                  <rect x="2" y="2" width="7" height="1" />
-                  <rect x="10" y="2" width="1" height="1" />
-                  <rect x="0" y="3" width="3" height="1" />
-                  <rect x="4" y="3" width="3" height="1" />
-                  <rect x="8" y="3" width="3" height="1" />
-                  <rect x="1" y="4" width="9" height="1" />
-                  <rect x="2" y="5" width="7" height="1" />
-                  <rect x="2" y="6" width="1" height="1" />
-                  <rect x="8" y="6" width="1" height="1" />
-                  <rect x="1" y="7" width="1" height="1" />
-                  <rect x="9" y="7" width="1" height="1" />
-                </svg>
+                  Explorar catálogo
+                </v-btn>
+
+                <button
+                  v-if="modoOverclock"
+                  type="button"
+                  class="blackjack-pill"
+                  @mouseenter="playHover"
+                  @click="
+                    playClick();
+                    verBlackjack = true;
+                  "
+                >
+                  <v-icon icon="mdi-cards-playing-outline" size="16" />
+                  <span>Mesa Blackjack</span>
+                </button>
+
+                <div class="dock-meta">
+                  <span class="dock-dot"></span>
+                  <span>{{ productos.length }} en archivo</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- COLUMNA DERECHA: BENTO CORE ESCULTÓRICO -->
+            <div class="hero-bento">
+              <!-- CÁMARA ORBITAL DEL LOGO -->
+              <div class="core-chamber glass-panel" @mousemove="onCardMove">
+                <span class="hud-corner tl" aria-hidden="true"></span>
+                <span class="hud-corner tr" aria-hidden="true"></span>
+                <span class="hud-corner bl" aria-hidden="true"></span>
+                <span class="hud-corner br" aria-hidden="true"></span>
+
+                <div class="chamber-top-meta">
+                  <span>CORE // 00-OG</span>
+                  <span class="chamber-status">
+                    {{ modoOverclock ? "OVERCLOCK" : "ONLINE" }}
+                  </span>
+                </div>
+
+                <div class="orbital-stage">
+                  <div class="orbital-glow" aria-hidden="true"></div>
+                  <div class="orbit-ring ring-outer" aria-hidden="true"></div>
+                  <div class="orbit-ring ring-inner" aria-hidden="true"></div>
+
+                  <img
+                    v-if="heroImagen"
+                    :src="heroImagen"
+                    alt="APHINE"
+                    class="core-emblem"
+                  />
+                  <div
+                    v-else
+                    class="hero-slot-empty"
+                    aria-label="Zona disponible para imagen"
+                  ></div>
+                </div>
+
+                <div class="chamber-bottom-meta">
+                  <span>LIQUID GLASS LAB</span>
+                  <span>SYNC 120HZ</span>
+                </div>
               </div>
 
-              <span class="pixel-tag">
-                {{ modoOverclock ? "OVERCLOCK ON" : "8-BIT" }}
-              </span>
-            </button>
+              <!-- TARJETAS GEMELAS DE TELEMETRÍA -->
+              <div class="bento-twins">
+                <div class="twin-tile glass-panel" @mousemove="onCardMove">
+                  <span class="stat-label">SECTORES</span>
+                  <div class="twin-value-row">
+                    <strong class="twin-num">{{
+                      categorias.length - 1
+                    }}</strong>
+                    <span class="twin-unit">CAT</span>
+                  </div>
+                </div>
+
+                <div class="twin-tile glass-panel" @mousemove="onCardMove">
+                  <span class="stat-label">CURADURÍA</span>
+                  <strong class="twin-text">Tech &amp; Gaming</strong>
+                  <span class="twin-sub">Selección verificada</span>
+                </div>
+              </div>
+
+              <!-- BAHÍA SECRETA 8-BIT (5 clics rápidos para desbloquear) -->
+              <button
+                type="button"
+                class="pixel-bay glass-panel secret-trigger"
+                :title="modoOverclock ? 'Desactivar Overclock' : ''"
+                @mousemove="onCardMove"
+                @click="activarBotonOculto($event)"
+              >
+                <div class="crt-scanlines" aria-hidden="true"></div>
+
+                <div class="pixel-stars" aria-hidden="true">
+                  <span class="px-star s1"></span>
+                  <span class="px-star s2"></span>
+                  <span class="px-star s3"></span>
+                  <span class="px-star s4"></span>
+                </div>
+
+                <span class="bay-channel">AUX // 08</span>
+
+                <div class="pixel-track">
+                  <div class="pixel-runner">
+                    <!-- Frame 1 -->
+                    <svg
+                      class="pixel-sprite sprite-a"
+                      viewBox="0 0 11 8"
+                      shape-rendering="crispEdges"
+                    >
+                      <rect x="2" y="0" width="1" height="1" />
+                      <rect x="8" y="0" width="1" height="1" />
+                      <rect x="3" y="1" width="1" height="1" />
+                      <rect x="7" y="1" width="1" height="1" />
+                      <rect x="2" y="2" width="7" height="1" />
+                      <rect x="1" y="3" width="2" height="1" />
+                      <rect x="4" y="3" width="3" height="1" />
+                      <rect x="8" y="3" width="2" height="1" />
+                      <rect x="0" y="4" width="11" height="1" />
+                      <rect x="0" y="5" width="1" height="1" />
+                      <rect x="2" y="5" width="7" height="1" />
+                      <rect x="10" y="5" width="1" height="1" />
+                      <rect x="0" y="6" width="1" height="1" />
+                      <rect x="2" y="6" width="1" height="1" />
+                      <rect x="8" y="6" width="1" height="1" />
+                      <rect x="10" y="6" width="1" height="1" />
+                      <rect x="3" y="7" width="2" height="1" />
+                      <rect x="6" y="7" width="2" height="1" />
+                    </svg>
+
+                    <!-- Frame 2 -->
+                    <svg
+                      class="pixel-sprite sprite-b"
+                      viewBox="0 0 11 8"
+                      shape-rendering="crispEdges"
+                    >
+                      <rect x="2" y="0" width="1" height="1" />
+                      <rect x="8" y="0" width="1" height="1" />
+                      <rect x="0" y="1" width="1" height="1" />
+                      <rect x="3" y="1" width="1" height="1" />
+                      <rect x="7" y="1" width="1" height="1" />
+                      <rect x="10" y="1" width="1" height="1" />
+                      <rect x="0" y="2" width="1" height="1" />
+                      <rect x="2" y="2" width="7" height="1" />
+                      <rect x="10" y="2" width="1" height="1" />
+                      <rect x="0" y="3" width="3" height="1" />
+                      <rect x="4" y="3" width="3" height="1" />
+                      <rect x="8" y="3" width="3" height="1" />
+                      <rect x="1" y="4" width="9" height="1" />
+                      <rect x="2" y="5" width="7" height="1" />
+                      <rect x="2" y="6" width="1" height="1" />
+                      <rect x="8" y="6" width="1" height="1" />
+                      <rect x="1" y="7" width="1" height="1" />
+                      <rect x="9" y="7" width="1" height="1" />
+                    </svg>
+                  </div>
+                </div>
+
+                <span class="pixel-tag">
+                  {{ modoOverclock ? "OVERCLOCK ON" : "8-BIT" }}
+                </span>
+              </button>
+            </div>
           </div>
         </section>
 
@@ -1479,26 +1568,58 @@ onUnmounted(() => {
 }
 
 /* =========================================
-   HERO
+   HERO MONOLITH HUD
 ========================================= */
-.hero-card {
-  display: grid;
-  grid-template-columns: 1.3fr 0.9fr;
-  gap: 36px;
-  align-items: center;
-  padding: 46px 52px;
-  border-radius: 28px;
+.hero-monolith {
+  position: relative;
+  padding: 12px 0 24px;
 }
 
-.hero-kicker,
-.section-eyebrow {
+/* Barra superior de telemetría */
+.hero-telemetry {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 34px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.024);
+  border: 1px solid rgba(255, 255, 255, 0.075);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+}
+
+.telemetry-left,
+.telemetry-right {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
-  color: var(--muted);
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
+  gap: 10px;
+  white-space: nowrap;
+}
+
+.telemetry-code {
+  color: #cdd6d1;
+  font-weight: 600;
+}
+
+.telemetry-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.14),
+    rgba(163, 255, 122, 0.22),
+    rgba(255, 255, 255, 0.06)
+  );
+}
+
+.telemetry-right .sep {
+  color: var(--accent);
+  opacity: 0.7;
 }
 
 .pulse-dot {
@@ -1506,82 +1627,317 @@ onUnmounted(() => {
   height: 7px;
   border-radius: 50%;
   background: var(--accent);
-  box-shadow: 0 0 12px rgba(163, 255, 122, 0.7);
+  box-shadow: 0 0 12px rgba(163, 255, 122, 0.85);
+  animation: beaconPulse 2.4s ease-in-out infinite;
 }
 
-.hero-copy h1 {
-  margin: 18px 0 16px;
-  font-size: clamp(2.4rem, 4.5vw, 4rem);
-  font-weight: 800;
-  letter-spacing: -0.045em;
-  line-height: 1.04;
+/* Escenario principal */
+.hero-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(320px, 0.92fr);
+  gap: 44px;
+  align-items: center;
 }
 
-.hero-copy h1 span {
+/* Izquierda: Editorial Monumental */
+.hero-editorial {
+  padding: 8px 0;
+}
+
+.editorial-index {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.index-num {
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--accent-dim);
+  border: 1px solid rgba(163, 255, 122, 0.28);
   color: var(--accent);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.68rem;
+  font-weight: 700;
 }
 
-.hero-copy p {
-  max-width: 470px;
+.index-label,
+.section-eyebrow {
   color: var(--muted);
-  font-size: 0.96rem;
-  line-height: 1.7;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
 }
 
-.hero-actions {
+.hero-display {
+  margin: 0 0 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: clamp(2.85rem, 5.4vw, 4.75rem);
+  font-weight: 850;
+  letter-spacing: -0.055em;
+  line-height: 0.96;
+}
+
+.display-row {
+  display: block;
+}
+
+.display-split {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.22em;
+}
+
+.display-ghost {
+  color: transparent;
+  -webkit-text-stroke: 1.25px rgba(243, 245, 244, 0.42);
+  font-weight: 700;
+}
+
+.display-accent {
+  background: linear-gradient(110deg, #dcffcb 0%, #a3ff7a 48%, #4be868 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 26px rgba(163, 255, 122, 0.22));
+}
+
+.hero-lead {
+  max-width: 490px;
+  margin: 0;
+  color: #98a39d;
+  font-size: 0.98rem;
+  line-height: 1.72;
+}
+
+/* Dock de acciones */
+.hero-dock {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 20px;
-  margin-top: 30px;
+  gap: 14px;
+  margin-top: 34px;
 }
 
 .primary-pill {
   background: var(--text) !important;
-  color: #090b0a !important;
-  font-weight: 700;
+  color: #08090a !important;
+  font-weight: 750;
   font-size: 0.84rem;
   letter-spacing: -0.01em;
   text-transform: none;
-  padding-inline: 24px !important;
+  padding-inline: 26px !important;
+  box-shadow: 0 12px 30px rgba(255, 255, 255, 0.08);
   transition:
-    transform 200ms ease,
-    background 200ms ease;
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    background 220ms ease,
+    box-shadow 220ms ease;
 }
 
 .primary-pill:hover {
   background: var(--accent) !important;
   transform: translateY(-2px);
+  box-shadow: 0 14px 34px rgba(163, 255, 122, 0.28);
 }
 
-.hero-note {
+.blackjack-pill {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 8px;
+  height: 44px;
+  padding: 0 20px;
+  border-radius: 999px;
+  border: 1px solid rgba(163, 255, 122, 0.52);
+  background: linear-gradient(
+    135deg,
+    rgba(163, 255, 122, 0.18),
+    rgba(109, 255, 59, 0.06)
+  );
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 750;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  box-shadow: 0 0 24px rgba(109, 255, 59, 0.18);
+  transition:
+    transform 200ms ease,
+    background 200ms ease,
+    color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.blackjack-pill:hover {
+  background: var(--accent);
+  color: #08090a;
+  transform: translateY(-2px);
+  box-shadow: 0 0 32px rgba(109, 255, 59, 0.4);
+}
+
+.dock-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: 6px;
+  padding-left: 16px;
+  border-left: 1px solid rgba(255, 255, 255, 0.1);
   color: var(--muted);
   font-size: 0.78rem;
+  font-weight: 500;
 }
 
-.hero-note .v-icon {
-  color: var(--accent);
+.dock-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
 }
 
-.hero-specs {
+/* Derecha: Bento Core */
+.hero-bento {
   display: grid;
   gap: 12px;
 }
 
-/* ZONA VACÍA PARA CARGAR IMAGEN */
-.hero-image-slot {
+.core-chamber {
   position: relative;
-  height: 150px;
-  border-radius: 20px;
-  overflow: hidden;
   display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 256px;
+  padding: 16px 18px;
+  border-radius: 26px;
+  overflow: hidden;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(163, 255, 122, 0.09) 0%,
+    rgba(16, 22, 18, 0.55) 56%,
+    rgba(8, 10, 9, 0.85) 100%
+  );
+}
+
+/* Corchetes ópticos HUD */
+.hud-corner {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-color: rgba(163, 255, 122, 0.45);
+  border-style: solid;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.hud-corner.tl {
+  top: 12px;
+  left: 12px;
+  border-width: 1.5px 0 0 1.5px;
+  border-radius: 4px 0 0 0;
+}
+.hud-corner.tr {
+  top: 12px;
+  right: 12px;
+  border-width: 1.5px 1.5px 0 0;
+  border-radius: 0 4px 0 0;
+}
+.hud-corner.bl {
+  bottom: 12px;
+  left: 12px;
+  border-width: 0 0 1.5px 1.5px;
+  border-radius: 0 0 0 4px;
+}
+.hud-corner.br {
+  bottom: 12px;
+  right: 12px;
+  border-width: 0 1.5px 1.5px 0;
+  border-radius: 0 0 4px 0;
+}
+
+.chamber-top-meta,
+.chamber-bottom-meta {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
   align-items: center;
-  justify-content: center;
-  background: rgba(255, 255, 255, 0.02);
-  border: 1px dashed rgba(255, 255, 255, 0.14);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  color: rgba(185, 198, 191, 0.68);
+}
+
+.chamber-status {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.orbital-stage {
+  position: relative;
+  flex: 1;
+  display: grid;
+  place-items: center;
+  min-height: 176px;
+}
+
+.orbital-glow {
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(163, 255, 122, 0.28) 0%,
+    rgba(109, 255, 59, 0.08) 45%,
+    transparent 72%
+  );
+  filter: blur(18px);
+  pointer-events: none;
+}
+
+.orbit-ring {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.ring-outer {
+  width: 176px;
+  height: 176px;
+  border: 1px dashed rgba(163, 255, 122, 0.22);
+  animation: orbitSpin 22s linear infinite;
+}
+
+.ring-inner {
+  width: 132px;
+  height: 132px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  animation: orbitSpinReverse 14s linear infinite;
+}
+
+.ring-inner::after {
+  content: "";
+  position: absolute;
+  top: -3px;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  transform: translateX(-50%);
+  background: var(--accent);
+  box-shadow: 0 0 12px var(--accent);
+}
+
+.core-emblem {
+  position: relative;
+  z-index: 2;
+  max-width: 112px;
+  max-height: 112px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 22px rgba(109, 255, 59, 0.45))
+    drop-shadow(0 16px 24px rgba(0, 0, 0, 0.65));
+  animation: coreFloat 4.8s ease-in-out infinite;
 }
 
 .hero-slot-empty {
@@ -1589,52 +1945,113 @@ onUnmounted(() => {
   height: 100%;
 }
 
-.hero-custom-img {
-  max-width: 100%;
-  max-height: 100%;
-  padding: 12px;
-  object-fit: contain;
-  filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.5));
+/* Tarjetas gemelas */
+.bento-twins {
+  display: grid;
+  grid-template-columns: 0.78fr 1.22fr;
+  gap: 12px;
 }
 
-.stat-tile {
+.twin-tile {
   display: flex;
+  flex-direction: column;
   justify-content: space-between;
-  align-items: center;
-  padding: 16px 20px;
-  border-radius: 18px;
-  background: rgba(255, 255, 255, 0.025);
-  border: 1px solid rgba(255, 255, 255, 0.065);
+  gap: 6px;
+  padding: 16px 18px;
+  border-radius: 20px;
 }
 
 .stat-label {
   color: var(--muted);
-  font-size: 0.65rem;
+  font-size: 0.62rem;
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.16em;
 }
 
-.stat-tile strong {
-  font-size: 0.95rem;
-  font-weight: 700;
+.twin-value-row {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.twin-num {
+  font-size: 1.75rem;
+  font-weight: 850;
+  letter-spacing: -0.04em;
+  line-height: 1;
   color: var(--text);
 }
 
+.twin-unit {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.64rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.twin-text {
+  font-size: 1.02rem;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.twin-sub {
+  font-size: 0.68rem;
+  color: #77827d;
+}
+
 /* =========================================
-   ANIMACIÓN 8-BIT
+   BAHÍA CRT 8-BIT (BOTÓN OCULTO)
 ========================================= */
-.pixel-tile {
+.pixel-bay {
   position: relative;
-  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
   min-height: 60px;
-  padding: 14px 20px;
+  padding: 12px 18px;
+  border-radius: 18px;
+  overflow: hidden;
   background:
     radial-gradient(
       circle at 50% 50%,
-      rgba(163, 255, 122, 0.07),
+      rgba(163, 255, 122, 0.08),
       transparent 70%
     ),
     rgba(255, 255, 255, 0.022);
+}
+
+.crt-scanlines {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.2) 0px,
+    rgba(0, 0, 0, 0.2) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.bay-channel {
+  position: relative;
+  z-index: 1;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  color: rgba(154, 165, 159, 0.65);
+  white-space: nowrap;
+}
+
+.pixel-track {
+  position: relative;
+  flex: 1;
+  height: 26px;
+  overflow: hidden;
 }
 
 .pixel-stars {
@@ -1652,33 +2069,33 @@ onUnmounted(() => {
 }
 
 .px-star.s1 {
-  top: 14px;
-  left: 16%;
+  top: 12px;
+  left: 22%;
   animation-delay: 0s;
 }
 .px-star.s2 {
-  bottom: 13px;
-  left: 36%;
+  bottom: 11px;
+  left: 44%;
   animation-delay: 0.5s;
-  background: rgba(163, 255, 122, 0.55);
+  background: rgba(163, 255, 122, 0.6);
 }
 .px-star.s3 {
-  top: 12px;
-  right: 28%;
+  top: 10px;
+  right: 32%;
   animation-delay: 1s;
 }
 .px-star.s4 {
-  bottom: 15px;
-  right: 18%;
+  bottom: 13px;
+  right: 20%;
   animation-delay: 1.4s;
-  background: rgba(163, 255, 122, 0.45);
+  background: rgba(163, 255, 122, 0.5);
 }
 
 .pixel-runner {
   position: relative;
-  width: 36px;
-  height: 26px;
-  animation: pixelMarch 3.2s steps(8, end) infinite alternate;
+  width: 34px;
+  height: 24px;
+  animation: pixelMarch 3s steps(8, end) infinite alternate;
 }
 
 .pixel-sprite {
@@ -1687,7 +2104,7 @@ onUnmounted(() => {
   width: 100%;
   height: 100%;
   fill: var(--accent);
-  filter: drop-shadow(0 0 8px rgba(163, 255, 122, 0.45));
+  filter: drop-shadow(0 0 8px rgba(163, 255, 122, 0.55));
 }
 
 .sprite-a {
@@ -1702,11 +2119,74 @@ onUnmounted(() => {
   position: relative;
   z-index: 1;
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 0.68rem;
+  font-size: 0.66rem;
   font-weight: 700;
   letter-spacing: 0.16em;
   color: var(--accent);
-  opacity: 0.85;
+  white-space: nowrap;
+}
+
+/* Overclock boosts para el nuevo Hero */
+.minimal-store.is-overclock .core-chamber {
+  border-color: rgba(109, 255, 59, 0.48);
+  box-shadow:
+    inset 0 1px 0 rgba(109, 255, 59, 0.35),
+    0 0 42px rgba(109, 255, 59, 0.14);
+}
+
+.minimal-store.is-overclock .ring-outer {
+  animation-duration: 7s;
+  border-color: rgba(109, 255, 59, 0.5);
+}
+
+.minimal-store.is-overclock .ring-inner {
+  animation-duration: 4.5s;
+  border-color: rgba(109, 255, 59, 0.32);
+}
+
+.minimal-store.is-overclock .pixel-bay {
+  border-color: rgba(109, 255, 59, 0.6);
+  box-shadow: 0 0 28px rgba(109, 255, 59, 0.22);
+}
+
+@keyframes orbitSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbitSpinReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes coreFloat {
+  0%,
+  100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-7px) scale(1.03);
+  }
+}
+
+@keyframes beaconPulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.85);
+  }
 }
 
 @keyframes pixelMarch {
@@ -1714,16 +2194,16 @@ onUnmounted(() => {
     transform: translateX(0) translateY(0);
   }
   25% {
-    transform: translateX(28px) translateY(-2px);
+    transform: translateX(24px) translateY(-2px);
   }
   50% {
-    transform: translateX(56px) translateY(0);
+    transform: translateX(48px) translateY(0);
   }
   75% {
-    transform: translateX(84px) translateY(-2px);
+    transform: translateX(72px) translateY(-2px);
   }
   100% {
-    transform: translateX(112px) translateY(0);
+    transform: translateX(96px) translateY(0);
   }
 }
 
@@ -2183,9 +2663,9 @@ onUnmounted(() => {
    RESPONSIVE
 ========================================= */
 @media (max-width: 960px) {
-  .hero-card {
+  .hero-stage {
     grid-template-columns: 1fr;
-    padding: 36px 30px;
+    gap: 28px;
   }
 
   .product-grid {
@@ -2194,8 +2674,25 @@ onUnmounted(() => {
 }
 
 @media (max-width: 650px) {
-  .hero-card {
-    padding: 28px 22px;
+  .hero-telemetry {
+    justify-content: space-between;
+    font-size: 0.6rem;
+    padding: 9px 13px;
+  }
+
+  .telemetry-line {
+    display: none;
+  }
+
+  .dock-meta {
+    margin-left: 0;
+    padding-left: 0;
+    border-left: none;
+    width: 100%;
+  }
+
+  .core-chamber {
+    min-height: 224px;
   }
 
   .catalog-header {
@@ -2224,15 +2721,6 @@ onUnmounted(() => {
   .minimal-footer {
     flex-direction: column;
     align-items: flex-start;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation: none !important;
-    transition-duration: 0.01ms !important;
   }
 }
 </style>
