@@ -1,73 +1,56 @@
 <script setup>
-import { ref, watch } from "vue";
-import { storeToRefs } from "pinia";
-import { useCarritoStore } from "../store/carrito.js";
-import { descargarTicketPng } from "../utils/generarTicket.js";
+import { ref, watch } from 'vue'
+import { storeToRefs } from 'pinia'
+import { useCarritoStore } from '../store/carrito.js'
+import { descargarTicketPng } from '../utils/generarTicket.js'
 import {
-  playAddCart,
-  playHover,
-  playMenuOpen,
-  playRemove,
-  sonidoActivo,
-  toggleSonido,
-} from "../utils/soundFx.js";
+    playAddCart,
+    playHover,
+    playMenuOpen,
+    playRemove,
+    sonidoActivo,
+    toggleSonido
+} from '../utils/soundFx.js'
 
-function finalizarCompra() {
-  if (items.value.length === 0) return;
+const carritoStore = useCarritoStore()
 
-  playAddCart();
+const { items, totalArticulos, totalCompra } = storeToRefs(carritoStore)
+const { eliminarProducto, vaciarCarrito } = carritoStore
 
-  const folio = descargarTicketPng({
-    items: items.value,
-    total: totalCompra.value,
-    formatoMoneda: (valor) => formatoPrecio.format(valor),
-  });
+const menuAbierto = ref(false)
 
-  if (folio) {
-    vaciarCarrito();
-    menuAbierto.value = false;
-  }
-}
+const formatoPrecio = new Intl.NumberFormat('es-MX', {
+    style: 'currency',
+    currency: 'MXN',
+    minimumFractionDigits: 2
+})
 
-const carritoStore = useCarritoStore();
-
-const { items, totalArticulos, totalCompra } = storeToRefs(carritoStore);
-const { eliminarProducto, vaciarCarrito } = carritoStore;
-
-const menuAbierto = ref(false);
-
-watch(menuAbierto, (abierto) => {
-  if (abierto) {
-    playMenuOpen();
-  }
-});
+watch(menuAbierto, abierto => {
+    if (abierto) {
+        playMenuOpen()
+    }
+})
 
 function quitarItem(index) {
-  playRemove();
-  eliminarProducto(index);
+    playRemove()
+    eliminarProducto(index)
 }
 
-const formatoPrecio = new Intl.NumberFormat("es-MX", {
-  style: "currency",
-  currency: "MXN",
-  minimumFractionDigits: 2,
-});
-
 function finalizarCompra() {
-  if (items.value.length === 0) return;
+    if (items.value.length === 0) return
 
-  playAddCart();
+    playAddCart()
 
-  const folio = descargarTicketTxt({
-    items: items.value,
-    total: totalCompra.value,
-    formatoMoneda: (valor) => formatoPrecio.format(valor),
-  });
+    const folio = descargarTicketPng({
+        items: items.value,
+        total: totalCompra.value,
+        formatoMoneda: valor => formatoPrecio.format(valor)
+    })
 
-  if (folio) {
-    vaciarCarrito();
-    menuAbierto.value = false;
-  }
+    if (folio) {
+        vaciarCarrito()
+        menuAbierto.value = false
+    }
 }
 </script>
 
