@@ -2,7 +2,7 @@
 import { ref, watch } from "vue";
 import { storeToRefs } from "pinia";
 import { useCarritoStore } from "../store/carrito.js";
-import { descargarTicketTxt } from "../utils/generarTicket.js";
+import { descargarTicketPng } from "../utils/generarTicket.js";
 import {
   playAddCart,
   playHover,
@@ -11,6 +11,23 @@ import {
   sonidoActivo,
   toggleSonido,
 } from "../utils/soundFx.js";
+
+function finalizarCompra() {
+  if (items.value.length === 0) return;
+
+  playAddCart();
+
+  const folio = descargarTicketPng({
+    items: items.value,
+    total: totalCompra.value,
+    formatoMoneda: (valor) => formatoPrecio.format(valor),
+  });
+
+  if (folio) {
+    vaciarCarrito();
+    menuAbierto.value = false;
+  }
+}
 
 const carritoStore = useCarritoStore();
 
