@@ -22,14 +22,14 @@ let resetToquesTimer = null;
 const productoSecreto = {
   id: 999,
   nombre: "GARRA SLUG CORRUPTA!!",
-  categoria: "Consolas",
+  categoria: "Tío Lyonya...",
   marca: "APHINE LABS",
   precioRegular: 9999999,
   precioDescuento: 0,
   calificacion: 5.0,
   distintivo: "GARRA CORRUPTA",
   imagen: "/productos/easteregg.gif",
-  especificaciones: ["Overclock Unlocked", "Edición Única", "00-OG"],
+  especificaciones: ["Overclock Unlocked", "Edición Única", "S.T.A.L.K.E.R."],
 };
 
 function activarBotonOculto(event) {
@@ -110,7 +110,7 @@ const productos = [
     precioDescuento: 111578,
     calificacion: 4.8,
     distintivo: "Lo top de tecnología",
-    imagen: "/productos/spark.jpg",
+    imagen: "/productos/proart.png",
     especificaciones: [
       "28 GB RAM + 2 TB SSD",
       "RTX Spark N1X",
